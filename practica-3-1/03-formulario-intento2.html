@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmación de Pedido - Intento 2</title>
+</head>
+<body>
+
+  <header>
+    <h1>Solicitud de Pedido</h1>
+  </header>
+
+  <main>
+    <form action="/enviar-solicitud" method="POST">
+
+      <!-- Datos Personales -->
+      <fieldset>
+        <legend>Información del Comprador</legend>
+
+        <div>
+          <label for="nombre-comprador">Nombre Completo:</label>
+          <input type="text" id="nombre-comprador" name="nombre_comprador" required minlength="2">
+        </div>
+
+        <div>
+          <label for="email-comprador">Correo Electrónico:</label>
+          <input type="email" id="email-comprador" name="email_comprador" required>
+        </div>
+
+        <div>
+          <label for="fecha-entrega-deseada">Fecha Deseada de Entrega:</label>
+          <input type="date" id="fecha-entrega-deseada" name="fecha_entrega_deseada" required>
+        </div>
+      </fieldset>
+
+      <!-- Selección y Especificaciones -->
+      <fieldset>
+        <legend>Opciones de la Compra</legend>
+
+        <div>
+          <label for="metodo-pago-elegido">Forma de Pago:</label>
+          <select id="metodo-pago-elegido" name="metodo_pago_elegido" required>
+            <option value="">Seleccione pago...</option>
+            <option value="tarjeta-credito">Tarjeta de Crédito / Débito</option>
+            <option value="transferencia">Transferencia Bancaria</option>
+            <option value="efectivo">Pago contra entrega</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="unidades-solicitadas">Número de piezas:</label>
+          <input type="number" id="unidades-solicitadas" name="unidades_solicitadas" min="1" max="50" required>
+        </div>
+
+        <div>
+          <label for="comentarios-solicitud">Notas adicionales:</label>
+          <br>
+          <textarea id="comentarios-solicitud" name="comentarios_solicitud" rows="3" cols="35"></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit">Enviar Solicitud</button>
+
+    </form>
+  </main>
+
+  <footer>
+    <p>Autor: Cesar Arriaga</p>
+  </footer>
+
+</body>
+</html>

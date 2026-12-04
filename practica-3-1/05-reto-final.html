@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto 20 Min - Ficha de Producto Integrada</title>
+  <style>
+    .tarjeta-info {
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ronda 1: Estructura semántica básica -->
+  <header>
+    <h1>Catálogo TechZone</h1>
+    <nav aria-label="Navegación principal">
+      <a href="index.html">Inicio</a> &gt; 
+      <a href="catalogo.html">Catálogo</a> &gt; 
+      <span>Audífonos Noise-Canceling</span>
+    </nav>
+  </header>
+
+  <main id="ficha-producto-audifonos">
+    
+    <section>
+      <h2>Audífonos Inalámbricos Noise-Canceling Pro</h2>
+
+      <!-- Ronda 4: Imagen con enlace y figure -->
+      <!-- Duda: ¿el enlace envuelve a la imagen o va adentro del figcaption? Revisado en QuickRef -->
+      <figure>
+        <a href="https://quickref.me/html" target="_blank" rel="noopener noreferrer">
+          <img 
+            src="https://via.placeholder.com/500x300?text=Audifonos+Pro" 
+            alt="Audífonos circumaurales de color negro mate plegados sobre su estuche de viaje rígido" 
+            width="500" 
+            height="300"
+          >
+        </a>
+        <figcaption>
+          Vista del producto. Consulta la <a href="https://overapi.com/html" target="_blank" rel="noopener noreferrer">documentación de HTML</a> para más detalles.
+        </figcaption>
+      </figure>
+
+      <!-- Bloques de información con class reutilizable (Ronda 4) -->
+      <div class="tarjeta-info">
+        <h3>Especificaciones Destacadas</h3>
+        <!-- Ronda 2: Lista ul/li con dl/dt/dd dentro -->
+        <ul>
+          <li>
+            <dl>
+              <dt>Autonomía de batería:</dt>
+              <dd>Hasta 30 horas con cancelación activa</dd>
+            </dl>
+          </li>
+          <li>
+            <dl>
+              <dt>Conectividad:</dt>
+              <dd>Bluetooth 5.3 y cable 3.5mm</dd>
+            </dl>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tarjeta-info">
+        <h3>Tabla de Disponibilidad por Sucursal</h3>
+        <!-- Ronda 2: Tabla completa (thead, tbody, tr, th, td) -->
+        <table border="1">
+          <thead>
+            <tr>
+              <th>Sucursal</th>
+              <th>Color</th>
+              <th>Precio</th>
+              <th>Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Centro</td>
+              <td>Negro Mate</td>
+              <td>$250 USD</td>
+              <td>12 unidades</td>
+            </tr>
+            <tr>
+              <td>Norte</td>
+              <td>Plata</td>
+              <td>$250 USD</td>
+              <td>5 unidades</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sidebar secundario (Ronda 1) -->
+    <aside>
+      <h3>Promoción Activa</h3>
+      <p>15% de descuento pagando por transferencia bancaria.</p>
+    </aside>
+
+    <!-- Ronda 3: Fragmento de formulario (quedó a medio construir al sonar la alarma) -->
+    <section>
+      <h3>Solicitar Reserva Rápida</h3>
+      <form action="/reservar" method="POST">
+        <fieldset>
+          <legend>Datos de Contacto</legend>
+          
+          <p>
+            <label for="nombre-solicitante">Nombre Completo:</label>
+            <input 
+              type="text" 
+              id="nombre-solicitante" 
+              name="nombre_solicitante" 
+              required 
+              minlength="3"
+            >
+          </p>
+
+          <p>
+            <label for="correo-solicitante">Correo Electrónico:</label>
+            <input 
+              type="email" 
+              id="correo-solicitante" 
+              name="correo_solicitante" 
+              required
+            >
+          </p>
+
+          <p>
+            <label for="sucursal-retiro">Sucursal de Retiro:</label>
+            <select id="sucursal-retiro" name="sucursal_retiro" required>
+              <option value="">-- Selecciona sucursal --</option>
+              <option value="centro">Sucursal Centro</option>
+              <option value="norte">Sucursal Norte</option>
+            </select>
+          </p>
+
+          <!-- ¡SE ACABÓ EL TIEMPO (20 MIN)! -->
+          <!-- PENDIENTE: Agregar el textarea para comentarios -->
+          <!-- PENDIENTE: Agregar el botón type="submit" para enviar -->
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Práctica de refuerzo realizada por: Tu Nombre</p>
+  </footer>
+
+</body>
+</html>

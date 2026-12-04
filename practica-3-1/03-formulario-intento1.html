@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Pedido de Productos</title>
+</head>
+<body>
+
+  <header>
+    <h1>Formulario de Pedido</h1>
+  </header>
+
+  <main>
+    <form action="/procesar-pedido" method="POST">
+      
+      <!-- Agrupación de datos del cliente/solicitante -->
+      <fieldset>
+        <legend>Datos del Solicitante</legend>
+
+        <!-- Input 1: text con validación de longitud -->
+        <p>
+          <label for="nombre-completo-cliente">Nombre y Apellidos:</label>
+          <input 
+            type="text" 
+            id="nombre-completo-cliente" 
+            name="nombre_completo_cliente" 
+            required 
+            minlength="3" 
+            placeholder="Ej. María García"
+          >
+        </p>
+
+        <!-- Input 2: email con validación nativa -->
+        <p>
+          <label for="correo-electronico-cliente">Correo Electrónico:</label>
+          <input 
+            type="email" 
+            id="correo-electronico-cliente" 
+            name="correo_electronico_cliente" 
+            required 
+            placeholder="ejemplo@correo.com"
+          >
+        </p>
+
+        <!-- Input 3: tel con patrón de expresión regular -->
+        <p>
+          <label for="telefono-contacto-cliente">Teléfono de Contacto (10 dígitos):</label>
+          <input 
+            type="tel" 
+            id="telefono-contacto-cliente" 
+            name="telefono_contacto_cliente" 
+            required 
+            pattern="[0-9]{10}" 
+            placeholder="5512345678"
+          >
+        </p>
+      </fieldset>
+
+      <!-- Detalles de la transacción/pedido -->
+      <fieldset>
+        <legend>Detalles del Pedido</legend>
+
+        <!-- Select con 3 opciones -->
+        <p>
+          <label for="tipo-envio-seleccionado">Método de Envío:</label>
+          <select id="tipo-envio-seleccionado" name="tipo_envio_seleccionado" required>
+            <option value="">-- Selecciona una opción --</option>
+            <option value="estandar">Envío Estándar (3 a 5 días)</option>
+            <option value="expres">Envío Exprés (24 horas)</option>
+            <option value="retiro-tienda">Retiro en Tienda</option>
+          </select>
+        </p>
+
+        <!-- Input 4: number con rango min y max -->
+        <p>
+          <label for="cantidad-unidades-pedido">Cantidad de Productos:</label>
+          <input 
+            type="number" 
+            id="cantidad-unidades-pedido" 
+            name="cantidad_unidades_pedido" 
+            required 
+            min="1" 
+            max="10" 
+            value="1"
+          >
+        </p>
+
+        <!-- Textarea para observaciones -->
+        <p>
+          <label for="observaciones-adicionales-pedido">Instrucciones o Comentarios:</label>
+          <br>
+          <textarea 
+            id="observaciones-adicionales-pedido" 
+            name="observaciones_adicionales_pedido" 
+            rows="4" 
+            cols="40" 
+            placeholder="Escribe aquí si tienes indicaciones especiales para la entrega..."
+          ></textarea>
+        </p>
+      </fieldset>
+
+      <!-- Botón de envío -->
+      <p>
+        <button type="submit">Confirmar Pedido</button>
+      </p>
+
+    </form>
+  </main>
+
+  <footer>
+    <p>Desarrollado por: Cesar Arriaga</p>
+  </footer>
+
+</body>
+</html>

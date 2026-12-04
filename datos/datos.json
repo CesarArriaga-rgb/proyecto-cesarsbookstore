@@ -1,0 +1,20 @@
+	[
+    {
+        "id": 1,
+        "nombre": "La Insoportable Levedad Del Ser",
+	"autor": "Milan Kundera",
+        "categoria": "Amor",
+        "precio": 299.00,
+        "descripcion": "Novela que catapultó al éxito al maestro Milan Kundera.",
+        "stock": 25
+    },
+    {
+        "id": 2,
+        "nombre": "Extrañas",
+	"autor": "Guillermo Arriaga",
+        "categoria": "Terror",
+        "precio": 499.00,
+        "descripcion": "La novela más reciente del increíble escritor mexicano Guillermo Arriaga.",
+        "stock": 12
+    }
+]
