@@ -1,12 +1,16 @@
-<html>
-    <head>
-        <title>Cesar's Bookstore - Libros</title>
-        <link rel="stylesheet" href="assets/css/estilos.css">
-    </head>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cesar's Bookstore - Libros</title>
+    <!-- DEBE EMPEZAR CON public/ -->
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
     <body>
         <header>
-            <h1>Libros</h1>
-            <nav>
+            <h1>Cesar's Bookstore</h1>
+            <!-- Agregamos clase al nav para la Ronda 2 -->
+            <nav class="menu-navegacion">
                 <ul>
                     <li><a href="index.php">Inicio</a></li>
                     <li><a href="productos.php">Biblioteca</a></li>
@@ -16,11 +20,15 @@
         </header>
 
         <main>
-            <h2>Biblioteca</h2>
-            <a href="agregar-producto.php" class="boton-agregar">Agregar Libro +</a>
+            <div class="encabezado-seccion">
+                <h2>Biblioteca</h2>
+                <a href="agregar-producto.php" class="boton-agregar">Agregar Libro +</a>
+            </div>
+
             <section class="tarjetas-productos">
-                <article>
-                    <img src="https://placehold.co/200X500" alt="Descripción">
+                <!-- Agregamos class="tarjeta-producto" al article para la Ronda 3 -->
+                <article class="tarjeta-producto">
+                    <img src="https://placehold.co/200x300" alt="Portada de La Insoportable Levedad Del Ser">
                     <div class="tarjeta-producto-info">
                         <h3>La Insoportable Levedad Del Ser</h3>
                         <h4>Autor: Milan Kundera</h4>
@@ -30,8 +38,8 @@
                     </div>
                 </article>
 
-                <article>
-                    <img src="https://placehold.co/200X500" alt="Descripción">
+                <article class="tarjeta-producto">
+                    <img src="https://placehold.co/200x300" alt="Portada de Extrañas">
                     <div class="tarjeta-producto-info">
                         <h3>Extrañas</h3>
                         <h4>Autor: Guillermo Arriaga</h4>

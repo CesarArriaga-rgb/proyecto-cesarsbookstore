@@ -1,143 +1,365 @@
+/* ==========================================================================
+   1. VARIABLES DE MARCA (Ronda 1)
+   ========================================================================== */
 :root {
-    --color-primario: #5b1f00;
-    --color-acento: #b4764f;
-    --color-texto: #212529;
-    --color-fondo: #f5f7fa;
-    --fuente-base: "Courier-New", Arial, sans-serif;
-    --espaciado-base: 8px;
-    --columnas-catálogo: 2;
+  /* Paleta de colores con contraste verificado (AA/AAA) */
+  --color-primario: #1e3a5f;        /* Azul marino editorial */
+  --color-primario-hover: #152944;  /* Azul más oscuro para interacción */
+  --color-secundario: #b45309;      /* Ámbar/ocre para etiquetas */
+  --color-fondo: #f8fafc;           /* Gris muy claro para el fondo general */
+  --color-superficie: #ffffff;      /* Blanco puro para tarjetas y header */
+  --color-texto: #1e293b;           /* Gris pizarra oscuro (contraste > 12:1) */
+  --color-texto-suave: #475569;     /* Gris medio para autores y footer */
+  --color-borde: #cbd5e1;           /* Gris sutil para bordes */
+
+  /* Familia tipográfica */
+  --fuente-principal: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Escala de espaciado base */
+  --espacio-xs: 0.25rem;  /* 4px */
+  --espacio-sm: 0.5rem;   /* 8px */
+  --espacio-md: 1rem;     /* 16px */
+  --espacio-lg: 1.5rem;   /* 24px */
+  --espacio-xl: 2rem;     /* 32px */
 }
 
-*, *::before, *::after{
-    box-sizing: border-box;
+/* --------------------------------------------------------------------------
+   ANÁLISIS RONDA 1 — Uso de variables vs. valores repetidos:
+   Si en lugar de variables usara valores hexadecimales repetidos en cada regla
+   (por ejemplo #1e3a5f en botones, enlaces y títulos), cambiar la paleta de
+   marca o corregir un problema de contraste implicaría buscar y editar cada
+   regla manualmente, aumentando el riesgo de inconsistencias visuales. Con
+   variables en :root, un solo cambio actualiza toda la interfaz de inmediato.
+   -------------------------------------------------------------------------- */
+
+
+/* ==========================================================================
+   2. RESET MÍNIMO Y MODELO DE CAJA GLOBAL (Ronda 1 y Ronda 3)
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 2.5 rem;
+  padding: 2.5 rem;
 }
 
-body{
-    margin: 0;
-    font-family: var(--fuente-base);
-    color: var(--color-texto);
-    background-color: var(--color-fondo);
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-principal);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-main{
-    padding: 0 24px;
+img {
+  max-width: 100%;
+  display: block;
 }
 
-header {
-    background-color: var(--color-primario);
-    color: white; 
-    padding: calc(var(--espaciado-base) * 2);
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center;
-}
 
-nav ul{
-    list-style:none;
-    display: flex;
-    gap: calc(var(--espaciado-base) * 2);
-    margin: 0;
-    padding: 0;
-}
-
-nav a{
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav a:hover{
-    color: var(--color-acento);
-    text-decoration: underline;
-}
-
-.tarjetas-productos{
-    display: grid;
-    grid-template-columns: repeat(var(--columnas-catálogo), 1fr);
-    gap: 16px;
-}
-
-article{
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: calc(var(--espaciado-base) * 2);
-    background-color: white;
-    border: 1px solid #d9dee3;
-    border-radius: 4px;
-    margin-bottom: calc(var(--espaciado-base)*2);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-article img{
-    width: 100px;
-    height: 100px;
-    object-fit: cover;
-    flex-shrink: 0;
-    margin-bottom: 0;
-}
-
-.tarjeta-producto-info{
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-}
-
-.etiqueta-categoria{
-    display: inline-block;
-    background-color: var(--color-fondo);
-    color: var(--color-acento);
-    font-size: 0.75rem;
-    padding: 2px 8px;
-    border-radius: 12px;
-    margin-bottom: var(--espaciado-base);
-}
-
-.enlace-detalle{
-    display: inline-block;
-    margin-top: auto;
-    color: var(--color-acento);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.enlace-detalle:hover{
-    text-decoration: underline;
-}
-
-.tarjeta-producto-precio{
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: var(--color-primario);
-}
-
-p, .texto-secundario {
-    font-size: 1rem;
-    line-height: 1.5;
-}
-
-.boton-agregar{
-    display: inline-block;
-    margin-top: calc(var(--espaciado-base) * 2);
-    margin-bottom: calc(var(--espaciado-base) * 2);
-    padding: var(--espaciado-base) calc(var(--espaciado-base) * 2);
-    background-color: var(--color-acento);
-    color: white;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 4px;
-}
-
-.boton-agregar:hover {
-    background-color: var(--color-primario);
-}
-
+/* ==========================================================================
+   3. TIPOGRAFÍA GENERAL Y JERARQUÍA VISUAL (Ronda 4)
+   ========================================================================== */
 h1 {
-    font-size: 1.75rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--color-primario);
 }
 
 h2 {
-    font-size: 1.1rem;
-    margin: 0 0 4px 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--color-texto);
 }
+
+p {
+  line-height: 1.6; /* Rango 1.4 - 1.6 para bloques de lectura */
+}
+
+/* --------------------------------------------------------------------------
+   ANÁLISIS RONDA 4 — Accesibilidad de la unidad rem:
+   La unidad 'rem' (root em) calcula los tamaños en proporción al tamaño base
+   del elemento raíz <html> (16px por defecto). Si un usuario cambia el tamaño
+   de fuente en la configuración de accesibilidad de su navegador (por ejemplo,
+   a 20px), toda la jerarquía tipográfica y los márgenes en rem escalan
+   automáticamente. Usar píxeles fijos (px) anularía esa preferencia del usuario.
+   -------------------------------------------------------------------------- */
+
+
+/* ==========================================================================
+   4. COMPONENTES (Rondas 2, 3 y 4)
+   ========================================================================== */
+
+/* --- 4.1 Encabezado y Navegación (Ronda 2) --- */
+header {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  padding: var(--espacio-md) var(--espacio-xl);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-md);
+}
+
+/* Selector descendiente: lista dentro de nav */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--espacio-md);
+}
+
+/* Selector descendiente combinado con clase */
+.menu-navegacion a {
+  text-decoration: none;
+  color: var(--color-primario);
+  font-weight: 600;
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Pseudo-clase :hover */
+.menu-navegacion a:hover {
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+}
+
+/* Pseudo-clase :first-child */
+.menu-navegacion li:first-child a {
+  border-bottom: 2px solid var(--color-secundario);
+}
+
+/* --------------------------------------------------------------------------
+   ANÁLISIS RONDA 2 — Especificidad de clase (.clase) vs. ID (#id):
+   Un selector de ID (#nav) posee una especificidad de (0,1,0,0), diez veces
+   superior a la de una clase (.menu-navegacion) que es (0,0,1,0). Estilizar
+   con IDs obliga a crear selectores más complejos o usar '!important' cuando
+   se requiere modificar un estado, dificultando el mantenimiento. Usar clases
+   mantiene la especificidad baja, predecible y reutilizable en todo el sitio.
+   -------------------------------------------------------------------------- */
+
+
+/* --- 4.2 Contenedor principal y botón de acción --- */
+main {
+  max-width: 1100px;
+  margin: var(--espacio-xl) auto;
+  padding: 0 var(--espacio-md);
+}
+
+.encabezado-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--espacio-lg);
+}
+
+.boton-agregar {
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.boton-agregar:hover {
+  background-color: var(--color-primario-hover);
+}
+
+
+/* --- 4.3 Tarjeta de Libro / Producto en Listado (Rondas 3 y 4) --- */
+.tarjetas-productos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-lg);
+}
+
+.tarjeta-producto {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: var(--espacio-lg);       /* Espacio interno (Ronda 3) */
+  margin-bottom: var(--espacio-md);  /* Espacio externo (Ronda 3) */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tarjeta-producto img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: var(--espacio-md);
+}
+
+/* Jerarquía tipográfica dentro de la tarjeta (Ronda 4) */
+.tarjeta-producto-info h3 {
+  font-size: 1.2rem;      /* Título del libro */
+  font-weight: 700;
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-xs);
+}
+
+.tarjeta-producto-info h4 {
+  font-size: 0.9rem;      /* Autor (texto secundario) */
+  font-weight: 500;
+  color: var(--color-texto-suave);
+  margin-bottom: var(--espacio-sm);
+}
+
+.etiqueta-categoria {
+  display: inline-block;
+  font-size: 0.75rem;     /* Etiqueta pequeña */
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-secundario);
+  background-color: #fef3c7;
+  padding: var(--espacio-xs) var(--espacio-sm);
+  border-radius: 4px;
+  margin-bottom: var(--espacio-md);
+}
+
+.tarjeta-producto-precio {
+  font-size: 1.25rem;     /* Precio destacado */
+  font-weight: 800;
+  color: var(--color-primario);
+  margin-bottom: var(--espacio-md);
+}
+
+.enlace-detalle {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: var(--espacio-sm);
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.enlace-detalle:hover {
+  background-color: var(--color-primario);
+  color: var(--color-superficie);
+}
+
+/* --------------------------------------------------------------------------
+   ANÁLISIS RONDA 3 — Modelo de caja (content-box vs. border-box):
+   Con 'content-box' (valor por defecto), el ancho declarado (width: 280px)
+   solo aplica al contenido interno; cualquier padding y border se suman por
+   fuera, haciendo que la tarjeta mida más de 280px y pueda desbordar su
+   contenedor. Con 'box-sizing: border-box', el padding y el borde se absorben
+   dentro de los 280px declarados, evitando que el espaciado rompa el diseño.
+   -------------------------------------------------------------------------- */
+
+
+/* --- 4.4 Ficha de Detalle del Libro (producto-detalle.php) --- */
+.enlace-volver {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--color-primario);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: var(--espacio-lg);
+}
+
+.enlace-volver:hover {
+  text-decoration: underline;
+}
+
+.ficha-producto {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: var(--espacio-xl);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: var(--espacio-xl);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.ficha-producto img {
+  width: 250px;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+}
+
+.ficha-producto-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.ficha-producto-info h2 {
+  font-size: 1.75rem;
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-xs);
+}
+
+.ficha-autor {
+  font-size: 1rem;
+  color: var(--color-texto-suave);
+  margin-bottom: var(--espacio-md);
+}
+
+.ficha-descripcion {
+  font-size: 1rem;
+  line-height: 1.6; /* Interlineado amplio para lectura cómoda (Ronda 4) */
+  color: var(--color-texto);
+  margin-bottom: var(--espacio-lg);
+  max-width: 65ch;  /* Limita el ancho de línea a ~65 caracteres para mejorar legibilidad */
+}
+
+.ficha-stock {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  margin-bottom: var(--espacio-sm);
+}
+
+
+/* --- 4.5 Pie de página --- */
+footer {
+  text-align: center;
+  padding: var(--espacio-lg);
+  margin-top: var(--espacio-xl);
+  border-top: 1px solid var(--color-borde);
+  color: var(--color-texto-suave);
+  font-size: 0.875rem;
+}
+
+
+/* ==========================================================================
+   5. UTILIDADES (Ronda 1)
+   ========================================================================== */
+.texto-centrado {
+  text-align: center;
+}
+
+.margen-inferior-md {
+  margin-bottom: var(--espacio-md);
+}
+
+
+/* ==========================================================================
+   INVENTARIO DE COMPONENTES CONSTRUIDOS (Semilla para U2S05 y U2S06)
+   - Header y barra de navegación (.menu-navegacion) con estados :hover y :first-child
+   - Encabezado de sección (.encabezado-seccion) y botón primario (.boton-agregar)
+   - Contenedor de listado (.tarjetas-productos)
+   - Tarjeta de libro (.tarjeta-producto) con imagen, título (h3), autor (h4),
+     etiqueta de género (.etiqueta-categoria), precio (.tarjeta-producto-precio)
+     y botón secundario (.enlace-detalle)
+   - Ficha de detalle del libro (.ficha-producto) con enlace de retorno (.enlace-volver),
+     descripción (.ficha-descripcion) y stock (.ficha-stock)
+   - Pie de página institucional (footer)
+   ========================================================================== */

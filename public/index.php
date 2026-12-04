@@ -1,12 +1,14 @@
-<html>
+<!DOCTYPE html>
+<html lang="es">
     <head>
-        <title>Cesar's Bookstore</title>
+        <meta charset="UTF-8">
+        <title>Cesar's Bookstore - Inicio</title>
         <link rel="stylesheet" href="assets/css/estilos.css">
     </head>
     <body>
         <header>
-            <h1>Bienvenido a tu biblioteca preferida</h1>
-            <nav>
+            <h1>Cesar's Bookstore</h1>
+            <nav class="menu-navegacion">
                 <ul>
                     <li><a href="index.php">Inicio</a></li>
                     <li><a href="productos.php">Biblioteca</a></li>
@@ -16,10 +18,9 @@
         </header>
 
         <main>
-            <section>
-                <h2>Libros Destacados</h2>
-                <p> Encuentra los libros que están en tendencia</p>
-            </section>
+            <h2>Bienvenido a Cesar's Bookstore</h2>
+            <p class="margen-inferior-md">Explora nuestro catálogo de libros disponibles.</p>
+            <a href="productos.php" class="boton-agregar">Ir a la Biblioteca</a>
         </main>
 
         <footer>
