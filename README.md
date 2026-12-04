@@ -1,4 +1,4 @@
-# proyecto-DOMINIO
+# proyecto-cesarsbookstore
 
 Catálogo de libros con su respectivo autor, breve descripción y precio. Proyecto de la asignatura Aplicaciones Web (E-APW-2), grupo 401.
 
