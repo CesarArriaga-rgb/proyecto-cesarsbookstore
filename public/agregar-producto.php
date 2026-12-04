@@ -1,7 +1,11 @@
-<html>
-    <head>
-        <title>Cesar's Bookstore - Agregar Producto</title>
-    </head>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cesar's Bookstore - Libros</title>
+    <!-- DEBE EMPEZAR CON public/ -->
+    <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
     <body>
         <header>
             <h1>Bienvenido a Cesar's Bookstore</h1>
